@@ -118,7 +118,6 @@ computer; your copy is not changed.
 
 **Title screen**
 - "Enhanced Edition" below the logo.
-- The mod's address, https://github.com/CursedTolonos, in small text above the copyright line of the menu.
 
 **Sprint and auto-run**
 - Hold **Y** while moving to run at twice the speed, also when swimming. It is off during fights.
