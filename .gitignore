@@ -1,0 +1,17 @@
+# what the patcher makes, and anything from the game, never goes into this repository
+output/
+romfs/
+exefs/
+*.3ds
+*.cci
+*.cxi
+*.cia
+*.app
+*.z3ds
+*.zcci
+*.bin
+*.arc
+*.dat
+*.sav
+__pycache__/
+*.zip
