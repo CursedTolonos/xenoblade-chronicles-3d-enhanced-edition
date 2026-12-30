@@ -7,6 +7,8 @@ look. The world and characters look as before.
 **There are no game files here.** You need your own copy of the game. A small patcher reads it and makes the mod's files on your
 computer; your copy is not changed.
 
+**Tested on a real New 3DS:** the entire game was played with the mod in English, with no crash and no other problem.
+
 ## What it adds
 
 **Quest tracking**
@@ -165,12 +167,11 @@ new save states.
 
 ## Known limits
 
-- Tested mostly in Azahar. It starts and runs on a New 3DS, but not every feature was tried there.
+- The full playthrough was in English. French, German, Italian and Spanish were checked in Azahar: menus, maps, quests, Colony 6 and
+  Arts, but not the whole story.
 - The American and Japanese versions are not supported.
 - The words "Enhanced Edition" below the logo stay in English in every language.
 - In some quests the target cannot be marked, because the game's data does not say where it is.
-- Tested mostly in the first part of the story. Things that belong to later chapters (the other characters, Colony 6) were checked
-  by changing a test save.
 - A long quest name leaves no room for the area's name; the flag and arrow still show the way.
 
 ## For developers
