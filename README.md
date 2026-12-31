@@ -1,13 +1,48 @@
 # Xenoblade Chronicles 3D: Enhanced Edition
 
-A fan-made mod for the **European version with update 1.1.0**, on New 3DS / New 2DS or in Azahar, in all five of its languages:
-English, French, German, Italian and Spanish. It brings over conveniences from the Definitive Edition and gives the menus a new
-look. The world and characters look as before.
+A fan-made mod for the **European and American versions with update 1.1.0**, on New 3DS / New 2DS or in Azahar, in all of their
+languages: English, French and Spanish, and in the European version also German and Italian. It brings over conveniences from the
+Definitive Edition and gives the menus a new look. The world and characters look as before.
 
-**There are no game files here.** You need your own copy of the game. A small patcher reads it and makes the mod's files on your
-computer; your copy is not changed.
+**Tested on a real New 3DS:** the entire European game was played with the mod in English, with no crash and no other problem. The
+American version was tried on a New 3DS too, and everything worked as intended.
 
-**Tested on a real New 3DS:** the entire game was played with the mod in English, with no crash and no other problem.
+## Make the mod with the builder
+
+There are no game files here. The **builder** is a small program that reads your own copy of the game and makes the mod's files on your
+computer. Your copy is not changed. One builder does both versions: it sees by itself whether your game is European or American.
+
+You need:
+- your own copy of the European or American game as a **decrypted** file (.3ds, .cci, .cxi, .app or .cia), dumped from your console, for
+  example with GodMode9
+- **update 1.1.0** installed on the console or in Azahar. The title menu then shows "1.1" at the bottom left. Without the update
+  the game stops at the start (on a console with "An exception occurred")
+
+**1. Download the builder** for your system from the **[release page](../../releases/latest)**:
+
+| System | File | First start |
+|---|---|---|
+| Windows | `...-Windows.exe` | If Windows warns about an unknown program: **More info > Run anyway** |
+| Linux (x86-64) | `...-Linux.tar.gz` | Unpack it and start the program inside |
+| Mac with Apple Silicon (M1 or newer) | `...-macOS-Apple-Silicon.zip` | Unpack it and open it. macOS refuses the first time: allow it in **System Settings > Privacy & Security > Open Anyway** |
+| Mac with Intel | `...-macOS-Intel.zip` | The same as above |
+
+The warnings come because the programs are not signed; that costs money every year. All of the source is on this page.
+
+**2. Choose your game file.** The builder shows whether it is the European or the American game.
+
+**3. Press "Make the mod".** After a few seconds it says "Done". Every file has been compared with the tested mod.
+
+The mod is now in the folder `Xenoblade 3D Enhanced Edition` beside your game. Copy it to your console or to Azahar as explained in
+[Installing](#installing). Do not share it: it contains parts of the game.
+
+<details>
+<summary>Without the builder, with Python</summary>
+
+With [Python](https://www.python.org/downloads/) 3.12 or newer: press **Code > Download ZIP** on this page, unpack it, and drag your game
+file onto `Patch my game.bat` (Windows) or run `python3 patcher.py your-game-file`. The mod is then in the folder `output`.
+
+</details>
 
 ## What it adds
 
@@ -127,36 +162,29 @@ computer; your copy is not changed.
 
 ## Installing
 
-You need:
-- your own copy of the European game as a **decrypted** file (.3ds, .cci, .cxi, .app or .cia), dumped from your console, for example
-  with GodMode9
-- **update 1.1.0** installed on the console or in Azahar. The title menu then shows "1.1" at the bottom left. Without the update
-  the game stops at the start (on a console with "An exception occurred")
-- [Python](https://www.python.org/downloads/) 3.12 or newer. Nothing else has to be installed. The patcher was tested on Windows;
-  it uses nothing that macOS or Linux would lack
+First [make the mod with the builder](#make-the-mod-with-the-builder). The next steps are the same for both versions of the game; only
+the number of the folder is different, `ID` below:
 
-**1. Make the mod**
-1. Press **Code > Download ZIP** on this page and unpack the file.
-2. Windows: drag your game file onto **`Patch my game.bat`**. Elsewhere: `python3 patcher.py your-game-file`
-3. After a few seconds it says "DONE". The mod is now in the folder `output`. Every file has been compared with the tested mod.
+| Version | ID |
+|---|---|
+| European | `000400000F700200` |
+| American | `000400000F700100` |
 
-Do not share the folder `output`: it contains parts of the game.
-
-**2a. Console with Luma3DS**
-1. If the SD card has a folder `luma/titles/000400000F700200` already, delete it.
-2. Copy the folder `luma` from `output` to the top of the SD card, and let it merge with the one there.
+**Console with Luma3DS**
+1. If the SD card has a folder `luma/titles/ID` already, delete it.
+2. Copy the folder `luma` to the top of the SD card, and let it merge with the one there.
 3. Hold SELECT while switching the console on, turn on "Enable game patching", and press START to save.
 
-**2b. Azahar**
+**Azahar**
 1. Right-click the game in the list and open its mods folder.
-2. Copy `code.ips` and `romfs` from `output/luma/titles/000400000F700200` into it.
-   The result must be `load/mods/000400000F700200/code.ips` and `load/mods/000400000F700200/romfs`.
+2. Copy `code.ips` and `romfs` from `luma/titles/ID` into it.
+   The result must be `load/mods/ID/code.ips` and `load/mods/ID/romfs`.
 3. If dragging the map does nothing: in the controls settings, under Motion / Touch, set the touch provider to the
    emulator window instead of UDP.
 
 The game picks the language by the console's setting, as always.
 
-To remove the mod, delete the folder `000400000F700200` again. Saves work with and without the mod (checked in both directions). Saving
+To remove the mod, delete the folder `ID` again. Saves work with and without the mod (checked in both directions). Saving
 without the mod loses the EXP that Expert Mode held back (so use it up first), the chosen looks and the named monsters you have
 met but not beaten.
 
@@ -166,22 +194,29 @@ new save states.
 
 ## Known limits
 
-- The full playthrough was in English. French, German, Italian and Spanish were checked in Azahar: menus, maps, quests, Colony 6 and
-  Arts, but not the whole story.
-- The American and Japanese versions are not supported.
+- The full playthrough was of the European version in English. Its French, German, Italian and Spanish were checked in Azahar:
+  menus, maps, quests, Colony 6 and Arts, but not the whole story.
+- The American version was tried on a New 3DS, and in Azahar also in French and Spanish. Its program and files
+  are the European ones but for small differences, and so is its mod. If something is wrong with it, please open an issue.
+- The Mac builders were made and started on GitHub's Macs, but not yet used by anybody on their own Mac.
+- The Japanese version is not supported.
 - The words "Enhanced Edition" below the logo stay in English in every language.
 - In some quests the target cannot be marked, because the game's data does not say where it is.
 - A long quest name leaves no room for the area's name; the flag and arrow still show the way.
 
 ## For developers
 
-- `tools/build_data.py GAME FOLDER` makes `romfs` for all five languages. This is what the patcher runs.
+- `tools/build_data.py GAME FOLDER` makes `romfs` for all languages of the game. This is what the patcher runs.
 - `tools/build_code.py code.bin code.ips` makes `code.ips` from the decompressed program of update 1.1.0 (needs LLVM). `code.ips` only
   holds what differs from the game.
-- After a change, `mod/checksums.txt` must be written again: one line "SHA-256 name" for `code.ips` and each file in `romfs`.
+- `mod/EUR` and `mod/USA` hold `code.ips` and `checksums.txt` of the two versions. After a change, `checksums.txt` must be written
+  again: one line "SHA-256 name" for `code.ips` and each file in `romfs`.
 - The source and the new pictures are in `src`. The mod's own texts in all languages are in `src/texts.py` and `src/quest_text.py`; where a
   line of the game is only changed in part, just the changed words are there.
-- The sources use the addresses of version 1.0.0, and `tools/version.py` turns them into those of update 1.1.0.
+- The sources use the addresses of the European version 1.0.0, and `tools/version.py` turns them into those of update 1.1.0, European or
+  American. The American program is the European one with 16 bytes less at one place.
+- `builder/builder.py` is the window around `patcher.py`. `builder/make_builder.py` makes the programs for the release page;
+  `.github/workflows/builder.yml` runs it on Windows, Linux and macOS.
 - The colours of the menu look are in `tools/menu_look.py` and in the table `BLUE` of `tools/build_code.py`.
 
 This is an unofficial fan project, not affiliated with or endorsed by Nintendo or Monolith Soft. Xenoblade Chronicles is a trademark

@@ -148,7 +148,7 @@ for a, n, crc, keep, text in texts.COLLECTION:
     assert zlib.crc32(old) == crc and len(text) <= n, hex(a); VALUES[a] = (f"{n+1}s", old, text)
 def target(b, a): w = struct.unpack_from("<I", b, a-BASE)[0] & 0xFFFFFF; return a+8+(((w ^ 0x800000)-0x800000) << 2)
 for s, (a, _, was) in HOOKS.items():
-    assert struct.unpack_from("<I", orig, a-BASE)[0] == was, f"{s}: not the expected European code"
+    assert struct.unpack_from("<I", orig, a-BASE)[0] == was, f"{s}: not the expected code"
 values = lambda f, v: struct.pack(f, *(v if type(v) is tuple else (v,)))
 for a, (f, was, _) in VALUES.items(): assert orig[a-BASE:a-BASE+struct.calcsize(f)] == values(f, was), hex(a)
 t = tempfile.mkdtemp(); run = lambda *a: subprocess.run(a, check=True); out = lambda *a: subprocess.run(a, check=True, capture_output=True, text=True).stdout
@@ -176,7 +176,7 @@ open(os.path.join(t, "startup.s"), "w").write(asm); objs, parts = [], []
 C = "-Oz -mfpu=vfpv2 -mfloat-abi=hard -ffreestanding -fno-builtin -ffunction-sections -fdata-sections -fno-unwind-tables -fno-asynchronous-unwind-tables -fno-ident -Wall -Werror -Wno-incompatible-library-redeclaration".split()
 for src in sorted(glob.glob(os.path.join(here, "src", "*.s"))+glob.glob(os.path.join(here, "src", "*.c")))+[os.path.join(t, "startup.s")]:
     name = os.path.basename(src)+".o"; o = os.path.join(t, name); objs.append(o)
-    if src.endswith(".s") and V.name != "1.0.0": s = V.source(open(src, encoding="utf-8").read()); src = os.path.join(t, os.path.basename(src)); open(src, "w", encoding="utf-8").write(s)
+    if src.endswith(".s") and V.name != "EUR 1.0.0": s = V.source(open(src, encoding="utf-8").read()); src = os.path.join(t, os.path.basename(src)); open(src, "w", encoding="utf-8").write(s)
     run(LLVM+r"\clang.exe", "--target=armv6k-none-eabi", *(C if src.endswith(".c") else []), "-c", src, "-o", o)
     for s, n in re.findall(r"^\s*\d+ (\.\S+)\s+([0-9a-f]{8})\s+\S+\s+(?:TEXT|DATA)", out(LLVM+r"\llvm-objdump.exe", "-h", o), re.M):
         if s not in HOOKS and int(n, 16) and not s.startswith(".ARM"): parts.append((int(n, 16)+3 & ~3, name, s))

@@ -1,5 +1,5 @@
 """The mod's own texts in the five languages of the European game, with the words the game itself uses. @ or a new line = new line.
-The folders of the languages are called en, fr, de, it and sp."""
+The folders of the languages are called en, fr, de, it and sp. The American game has en, fr and sp, with the same texts."""
 LANGS = ("en", "fr", "de", "it", "sp")
 # hints beside the buttons (MNU_kyeassign): track a quest, sprint, choose a look, best equipment. The line at the bottom of the
 # equipment screens has 320 pixels, so some of the game's own hints there get shorter: another character, and by their rows

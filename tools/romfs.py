@@ -1,7 +1,8 @@
 """Read files straight out of the player's decrypted copy of the game, without unpacking it all: .3ds and .cci (cartridge), .cxi and .app
 (the program alone) or .cia (from the eShop). GameError says in plain words what is wrong with a file."""
 import os, struct
-GAME, UPDATE = 0x000400000F700200, 0x0004000E0F700200          # the European game and its update
+# title ID -> region, its name, the folders of its languages. The ID of an update has 0x0004000E in front
+GAMES = {0x000400000F700200: ("EUR", "European", ("en", "fr", "de", "it", "sp")), 0x000400000F700100: ("USA", "American", ("en", "fr", "sp"))}
 class GameError(Exception): pass
 class RomFS:
     def __init__(self, path):
@@ -15,8 +16,9 @@ class RomFS:
         n = self.rd(self.p, 0x200)
         if n[0x100:0x104] != b"NCCH": raise GameError("This file is damaged: its header is not where it should be.")
         title = struct.unpack("<Q", n[0x118:0x120])[0]
-        if title == UPDATE: raise GameError("This is only the update. The patcher needs the game itself.")
-        if title != GAME: raise GameError(f"This is not the European version of Xenoblade Chronicles 3D.\nIts title ID is {title:016X}, but it must be {GAME:016X}.")
+        if title & ~0xE00000000 in GAMES and title not in GAMES: raise GameError("This is only the update. The patcher needs the game itself.")
+        if title not in GAMES: raise GameError(f"This is not the European or American version of Xenoblade Chronicles 3D.\nIts title ID is {title:016X}, but it must be "+" or ".join(f"{g:016X}" for g in GAMES)+".")
+        self.title = title; self.region, self.region_name, self.langs = GAMES[title]
         if size < self.p+struct.unpack("<I", n[0x104:0x108])[0]*0x200: raise GameError("This file is incomplete: its end is missing. Dump or copy the game again.")
         iv = self.p + struct.unpack("<I", n[0x1B0:0x1B4])[0]*0x200
         if self.rd(iv, 4) != b"IVFC": raise GameError("This file is encrypted. Dump the game again as a decrypted file.")

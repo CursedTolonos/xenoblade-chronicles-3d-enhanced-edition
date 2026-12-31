@@ -1,4 +1,4 @@
-"""Build the mod's data files from an unmodified European .3ds, for all five languages. Usage: build_data.py game.3ds outdir
+"""Build the mod's data files from an unmodified European or American .3ds, for all its languages. Usage: build_data.py game.3ds outdir
 Below, all paths and tables are those of the English files; `rom` reads and the end writes those of the language instead."""
 import collections, functools, math, os, re, struct, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [here, os.path.join(os.path.dirname(here), "src")]
@@ -10,15 +10,15 @@ def file_id(path):                               # as computed by the game at 0x
         if c not in b"/\\": h = (h*31+(c | 32)) & 0xFFFFFFFF
     return h
 if len(sys.argv) == 3:                           # one run for each language, at the same time; then the list of the files' sizes: a header of 16 bytes, then (id, size) sorted by id
-    runs = [subprocess.Popen([sys.executable, "-I", "-B", __file__, *sys.argv[1:], l]) for l in texts.LANGS]; assert not any([r.wait() for r in runs])
+    runs = [subprocess.Popen([sys.executable, "-I", "-B", __file__, *sys.argv[1:], l]) for l in rom.langs]; assert not any([r.wait() for r in runs])
     fs = bytearray(rom.read("fsize.dat")); at = {struct.unpack_from("<I", fs, o)[0]: o+4 for o in range(16, len(fs)-7, 8)}
     known = sum(file_id(k) in at and struct.unpack_from("<I", fs, at[file_id(k)])[0] == z for k, (_, z) in rom.files.items())
-    print("file ids confirmed for", known, "of", len(rom.files), "files"); assert known > 9500
+    print("file ids confirmed for", known, "of", len(rom.files), "files"); assert known > {"EUR": 9500, "USA": 7200}[rom.region]
     for d, _, F in os.walk(out):
         for f in F:
             p = os.path.relpath(os.path.join(d, f), out).replace(os.sep, "/")
             if p != "fsize.dat": assert p in rom.files; struct.pack_into("<I", fs, at[file_id(p)], os.path.getsize(os.path.join(d, f)))
-    for l in texts.LANGS:                        # what the game loads when it starts; with the files as they are in memory it needs less than it reserves
+    for l in rom.langs:                          # what the game loads when it starts; with the files as they are in memory it needs less than it reserves
         start = {p: s for p, (_, s) in rom.files.items() if p.startswith(f"common/{l}/")}; start.update({p: os.path.getsize(os.path.join(out, p)) for p in start if os.path.exists(os.path.join(out, p))})
         print(l, "files loaded at the start:", hex(sum(start.values())), "of 0x180000"); assert sum(start.values()) < 0x170000
     open(os.path.join(out, "fsize.dat"), "wb").write(fs); sys.exit()

@@ -1,14 +1,20 @@
-"""The two versions of the European game: 1.0.0 (cartridge or download without an update) and update 1.1.0 (v1040).
+"""The versions of the game: 1.0.0 (cartridge or download without an update) and update 1.1.0 (v1040), European and American.
 
-The sources and build_code.py name every place in the program by its address in 1.0.0. The update moves code around, but not the
-read-only data and the variables. place() turns an address of 1.0.0 into the one of the version that is being patched. It
-stops at the places that the update rewrote (title screen, saving, sound buffers), because a patch must not touch them blindly."""
+The sources and build_code.py name every place in the program by its address in the European 1.0.0. The update moves code around,
+but not the read-only data and the variables. place() turns such an address into the one of the version that is being patched. It
+stops at the places that the update rewrote (title screen, saving, sound buffers), because a patch must not touch them blindly.
+
+The American versions are the European ones with 16 bytes less of code at one place, somewhere in USA_GAP: everything before it is at
+the same address, everything behind it 16 bytes earlier. The mod uses nothing in between. The update moves both alike."""
 import bisect, hashlib, re, struct
 BASE = 0x100000
-KNOWN = {"a2008a7519ed6319b5a9b96c0686ea70421d235a4ab95736359f5179aa6e746a": "1.0.0",
-         "107f288b19517a75133a5faab6e97d0f70c93fb1b4b5d88d4c740f8ee1593df0": "1.1.0"}
-TEXT_ENDS = {"1.0.0": 0x478524, "1.1.0": 0x47880C}          # end of the program's code; the read-only data starts at 0x479000 in both
-# 1.1.0: address in 1.0.0, address in 1.1.0, size of a stretch of code that is the same in both but for the addresses in it
+KNOWN = {"a2008a7519ed6319b5a9b96c0686ea70421d235a4ab95736359f5179aa6e746a": "EUR 1.0.0",
+         "107f288b19517a75133a5faab6e97d0f70c93fb1b4b5d88d4c740f8ee1593df0": "EUR 1.1.0",
+         "66fd4c9f09b61545013c19e9fd544c309d0bc989bd0720b652f07cea087c6aa5": "USA 1.0.0",
+         "073309046977644baef2b11c6fb21eb0a85d97dae9542abdb41e0274979430a6": "USA 1.1.0"}
+TEXT_ENDS = {"EUR 1.0.0": 0x478524, "EUR 1.1.0": 0x47880C, "USA 1.0.0": 0x478514, "USA 1.1.0": 0x4787FC}   # end of the program's code; the read-only data starts at 0x479000 in all
+USA_GAP = 0x31AA10, 0x342D80                                # in the European 1.0.0
+# European 1.1.0: address in 1.0.0, address in 1.1.0, size of a stretch of code that is the same in both but for the addresses in it
 SAME = """
 0x100000 0x100000 0x5b7c0  0x15b7e8 0x15b7c0 0x2150  0x15d954 0x15d910 0xad2c  0x1686b0 0x16866c 0x38
 0x1686ec 0x1686a8 0x34  0x168740 0x1686fc 0x9c  0x1687f4 0x1687b0 0x3c  0x168834 0x1687f0 0x8c
@@ -35,12 +41,15 @@ SAME = """
 R = [int(x, 16) for x in SAME.split()]; R = list(zip(R[::3], R[1::3], R[2::3])); STARTS = [r[0] for r in R]
 class Version:
     def __init__(self, code):
-        h = hashlib.sha256(code).hexdigest(); assert h in KNOWN, "this is neither version 1.0.0 nor 1.1.0 of the European game"
+        h = hashlib.sha256(code).hexdigest(); assert h in KNOWN, "this is no known version of the game's program (SHA-256 "+h+")"
         self.name = KNOWN[h]; self.text_end = TEXT_ENDS[self.name]
     def place(self, a):
-        if self.name == "1.0.0" or not BASE <= a < TEXT_ENDS["1.0.0"]: return a
+        if not BASE <= a < TEXT_ENDS["EUR 1.0.0"]: return a
+        less = 0
+        if self.name.startswith("USA"): assert not USA_GAP[0] <= a < USA_GAP[1], f"{a:#x} may be different in the American game"; less = 16 if a >= USA_GAP[1] else 0
+        if self.name.endswith("1.0.0"): return a-less
         lo, to, n = R[bisect.bisect_right(STARTS, a)-1]; assert lo <= a < lo+n, f"{a:#x} was changed by the update"
-        return a-lo+to
+        return a-lo+to-less
     def span(self, lo, hi):                      # a range that has to stay in one piece
         a = self.place(lo); assert self.place(hi-4) == a+hi-4-lo, f"{lo:#x} to {hi:#x} is split by the update"
         return a, a+hi-lo
