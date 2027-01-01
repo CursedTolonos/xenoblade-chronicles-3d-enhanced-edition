@@ -27,8 +27,6 @@ You need:
 | Mac with Apple Silicon (M1 or newer) | `...-macOS-Apple-Silicon.zip` | Unpack it and open it. macOS refuses the first time: allow it in **System Settings > Privacy & Security > Open Anyway** |
 | Mac with Intel | `...-macOS-Intel.zip` | The same as above |
 
-If the file for Apple Silicon is not there yet, take the one for Intel: macOS can run it through Rosetta and offers to install that.
-
 The warnings come because the programs are not signed; that costs money every year. All of the source is on this page.
 
 **2. Choose your game file.** The builder shows whether it is the European or the American game.
