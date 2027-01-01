@@ -9,6 +9,8 @@ The mod now also works with the **American version** of Xenoblade Chronicles 3D,
 | Mac with Apple Silicon (M1 or newer) | `Xenoblade-3D-Enhanced-Edition-Builder-macOS-Apple-Silicon.zip` |
 | Mac with Intel | `Xenoblade-3D-Enhanced-Edition-Builder-macOS-Intel.zip` |
 
+If the file for Apple Silicon is not in the list below yet, take the one for Intel: macOS can run it through Rosetta and offers to install that.
+
 - Update 1.1.0 of the game must be installed on the console or in Azahar.
 - There are no game files in these downloads. The files that the builder makes contain parts of your game, so please do not share them.
 - The programs are not signed. Windows: **More info > Run anyway**. macOS: **System Settings > Privacy & Security > Open Anyway**.

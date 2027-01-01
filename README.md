@@ -27,6 +27,8 @@ You need:
 | Mac with Apple Silicon (M1 or newer) | `...-macOS-Apple-Silicon.zip` | Unpack it and open it. macOS refuses the first time: allow it in **System Settings > Privacy & Security > Open Anyway** |
 | Mac with Intel | `...-macOS-Intel.zip` | The same as above |
 
+If the file for Apple Silicon is not there yet, take the one for Intel: macOS can run it through Rosetta and offers to install that.
+
 The warnings come because the programs are not signed; that costs money every year. All of the source is on this page.
 
 **2. Choose your game file.** The builder shows whether it is the European or the American game.
@@ -198,7 +200,7 @@ new save states.
   menus, maps, quests, Colony 6 and Arts, but not the whole story.
 - The American version was tried on a New 3DS, and in Azahar also in French and Spanish. Its program and files
   are the European ones but for small differences, and so is its mod. If something is wrong with it, please open an issue.
-- The Mac builders were made and started on GitHub's Macs, but not yet used by anybody on their own Mac.
+- The Mac builders are made and started once on GitHub's Macs, but nobody has used them on their own Mac yet.
 - The Japanese version is not supported.
 - The words "Enhanced Edition" below the logo stay in English in every language.
 - In some quests the target cannot be marked, because the game's data does not say where it is.

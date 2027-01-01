@@ -1,5 +1,7 @@
 # Makes the builder for Windows, Linux and macOS and opens its window once on each. A tag such as v2.0 also makes a draft of a release with
-# the four files; nothing is public before the draft is published by hand. There is nothing from the game in here.
+# the files; nothing is public before the draft is published by hand. There is nothing from the game in here.
+# GitHub is often short of Macs with Apple Silicon, so nothing waits for that file: it is added to the release when it is ready. If no Mac was
+# free, "Re-run failed jobs" tries again.
 name: Builder
 on:
   workflow_dispatch:
@@ -12,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-22.04, macos-15, macos-15-intel]   # an old Ubuntu, so that it also runs on older Linux systems; macos-15 is Apple Silicon
+        os: [windows-latest, ubuntu-22.04, macos-15-intel]   # an old Ubuntu, so that it also runs on older Linux systems
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
@@ -35,6 +37,22 @@ jobs:
           name: builder-${{ matrix.os }}
           path: release/*
           if-no-files-found: error
+  apple-silicon:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m pip install pyinstaller==6.22.3 pillow
+      - name: Make it and open its window once
+        run: python -B builder/make_builder.py release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apple-silicon
+          path: release/*
+          if-no-files-found: error
   draft:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: make
@@ -45,8 +63,22 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
+          pattern: builder-*
           path: release
           merge-multiple: true
       - run: gh release create "$GITHUB_REF_NAME" release/* --draft --verify-tag --title "Xenoblade Chronicles 3D - Enhanced Edition $GITHUB_REF_NAME" --notes-file builder/release_notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+  add-apple-silicon:
+    needs: [draft, apple-silicon]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: apple-silicon
+          path: release
+      - run: gh release upload "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ github.token }}
