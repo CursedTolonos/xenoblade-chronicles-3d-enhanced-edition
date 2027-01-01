@@ -14,6 +14,6 @@ Everything else is as in version 2.0, so if you do not need the switch, you do n
 - You need your own decrypted copy of the European or American game, and update 1.1.0 installed on the console or in Azahar. A cartridge works too: dump it once for the builder, then keep playing from it.
 - There are no game files in these downloads. The files that the builder makes contain parts of your game, so please do not share them.
 - The programs are not signed. Windows: **More info > Run anyway**. macOS: **System Settings > Privacy & Security > Open Anyway**.
-- The new switch was tested in Azahar with the American version, but not yet on a console or through the story. If something is wrong with it, please open an issue.
+- The new switch was tested in Azahar with the American version and on a New 3DS, and it works, but not yet through the whole story. If something is wrong with it, please open an issue.
 
 How to install the mod is explained in the [README](https://github.com/CursedTolonos/xenoblade-chronicles-3d-enhanced-edition#installing).

@@ -205,8 +205,8 @@ new save states.
   menus, maps, quests, Colony 6 and Arts, but not the whole story.
 - The American version was tried on a New 3DS, and in Azahar also in French and Spanish. Its program and files
   are the European ones but for small differences, and so is its mod. If something is wrong with it, please open an issue.
-- "Keep Battle Music" is new in version 2.1. It was tested in Azahar with the American version, but not yet on a console or through the
-  story. If the music does something odd, please open an issue.
+- "Keep Battle Music" is new in version 2.1. It was tested in Azahar with the American version and on a New 3DS, and it works, but not yet
+  through the whole story. If the music does something odd, please open an issue.
 - The Mac builders are made and started once on GitHub's Macs, but nobody has used them on their own Mac yet.
 - The Japanese version is not supported.
 - The words "Enhanced Edition" below the logo stay in English in every language.
