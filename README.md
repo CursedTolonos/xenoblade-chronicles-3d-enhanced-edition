@@ -14,7 +14,7 @@ computer. Your copy is not changed. One builder does both versions: it sees by i
 
 You need:
 - your own copy of the European or American game as a **decrypted** file (.3ds, .cci, .cxi, .app or .cia), dumped from your console, for
-  example with GodMode9
+  example with GodMode9. If you have the cartridge, dump it once for the builder and then keep playing from the cartridge
 - **update 1.1.0** installed on the console or in Azahar. The title menu then shows "1.1" at the bottom left. Without the update
   the game stops at the start (on a console with "An exception occurred")
 
@@ -115,6 +115,11 @@ file onto `Patch my game.bat` (Windows) or run `python3 patcher.py your-game-fil
 - The numbers above the party show the EXP you earned, also when it is held back.
 - Turning Expert Mode off keeps the EXP held back for later.
 
+**Keep Battle Music**
+- At the end of the Options menu, under **Music**. Switch it on and the battle music keeps playing during a vision, instead of changing
+  to "Visions of the Future". It is off at first, as in the original game, and is saved with your other settings.
+- Everything else about visions stays as it is. The music for a party in trouble, "Enemies Closing In", still comes.
+
 **Art bonus hints**
 - A blue **!** appears on an Art while its bonus would work: from the side (Slit Edge), from behind (Back Slash), on an
   enemy suffering Break, Topple or Daze, on Mechon, or after the Art it follows. This includes the Monado Arts.
@@ -162,8 +167,8 @@ file onto `Patch my game.bat` (Windows) or run `python3 patcher.py your-game-fil
 
 ## Installing
 
-First [make the mod with the builder](#make-the-mod-with-the-builder). The next steps are the same for both versions of the game; only
-the number of the folder is different, `ID` below:
+First [make the mod with the builder](#make-the-mod-with-the-builder). The next steps are the same for both versions of the game, on a
+cartridge or installed; only the number of the folder is different, `ID` below:
 
 | Version | ID |
 |---|---|
@@ -188,6 +193,8 @@ To remove the mod, delete the folder `ID` again. Saves work with and without the
 without the mod loses the EXP that Expert Mode held back (so use it up first), the chosen looks and the named monsters you have
 met but not beaten.
 
+To update the mod, make it again with the newest builder and put it in place of the old folder `ID`. Your saves and settings stay.
+
 **Do not load an emulator save state from before an update.** Save states contain the game's code and the positions of its
 files, so an older one crashes the game as soon as a menu opens. Load a normal save after installing or updating, then make
 new save states.
@@ -198,6 +205,8 @@ new save states.
   menus, maps, quests, Colony 6 and Arts, but not the whole story.
 - The American version was tried on a New 3DS, and in Azahar also in French and Spanish. Its program and files
   are the European ones but for small differences, and so is its mod. If something is wrong with it, please open an issue.
+- "Keep Battle Music" is new in version 2.1. It was tested in Azahar with the American version, but not yet on a console or through the
+  story. If the music does something odd, please open an issue.
 - The Mac builders are made and started once on GitHub's Macs, but nobody has used them on their own Mac yet.
 - The Japanese version is not supported.
 - The words "Enhanced Edition" below the logo stay in English in every language.

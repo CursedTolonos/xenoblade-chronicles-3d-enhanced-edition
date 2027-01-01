@@ -89,7 +89,7 @@ for m, e in edits.items():
 KEYS = tables("common/en/bdat_common.bin")["MNU_kyeassign"]; EKEYS = ENGLISH["MNU_kyeassign"]; assert KEYS.all()[96] == {"fileID_1": 0, "fileID_2": 0, "help": ""} and EKEYS[84]["help"] == "Qualities"      # 84 = START
 set_strings("common/en/bdat_common.bin", "MNU_kyeassign", {(96, "help"): texts.TRACK[LANG]})
 for col in ("fileID_1", "fileID_2"): set_number("common/en/bdat_common.bin", "MNU_kyeassign", 96, col, KEYS.all()[84][col])
-# ---- Casual Mode and Expert Mode in the Options menu (src/difficulty.c): rows 124 to 127 are empty and unused
+# ---- Casual Mode, Expert Mode and Keep Battle Music in the Options menu (src/difficulty.c): rows 124 to 129 are empty and unused
 OPTION = dict(enumerate(texts.OPTIONS[LANG], 124))
 MENU = tables("common/en/bdat_common.bin")["MNU_main"].all(); assert all(MENU[k] == {"name": "", "help": ""} for k in OPTION) and ENGLISH["MNU_main"][87]["name"] == "On" and ENGLISH["MNU_main"][88]["name"] == "Off"
 set_strings("common/en/bdat_common.bin", "MNU_main", {(k, c): s for k, v in OPTION.items() for c, s in zip(("name", "help"), v) if s})

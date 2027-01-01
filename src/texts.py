@@ -10,23 +10,28 @@ LOOK   = dict(en="Look",      fr="Tenue",     de="Look",       it="Look",       
 BEST   = dict(en="Best Gear", fr="Optimiser", de="Optimieren", it="Ottimizza",  sp="Optimizar")
 CHARACTER = dict(en="Character", fr="Perso", de="Figur", it="Membro", sp="Personaje")
 SHORTER = {55: dict(sp="Elegir"), 58: dict(en="View", de="Ansehen", it="Mostra", sp="Mostrar"), 59: dict(fr="Infos")}
-# Options menu (MNU_main, rows 124 to 127): name, explanation
+# Options menu (MNU_main, rows 124 to 129): name, explanation
 OPTIONS = dict(
     en=(("Difficulty", ""), ("Casual Mode", "Set whether battles are easier. The party deals@more damage and takes less."),
         ("Expert Mode", "Set whether EXP from quests, landmarks and@achievements is held back. Use it to choose levels."),
-        ("Levels", "EXP held back: %d@EXP to the next level: %d")),
+        ("Levels", "EXP held back: %d@EXP to the next level: %d"),
+        ("Music", ""), ("Keep Battle Music", "Set whether the battle music keeps playing@during visions.")),
     fr=(("Difficulté", ""), ("Mode facile", "Faciliter les combats. Le groupe inflige plus de dégâts@et en subit moins."),
         ("Mode expert", "Mettre en réserve l'EXP des quêtes, repères et trophées@pour choisir vous-même les niveaux."),
-        ("Niveaux", "EXP en réserve : %d@EXP avant le niveau suivant : %d")),
+        ("Niveaux", "EXP en réserve : %d@EXP avant le niveau suivant : %d"),
+        ("Musique", ""), ("Musique continue", "Conserver la musique de combat pendant les visions.")),
     de=(("Schwierigkeit", ""), ("Einfacher Modus", "Stelle ein, ob Kämpfe leichter sind. Die Gruppe richtet@mehr Schaden an und erleidet weniger."),
         ("Expertenmodus", "Stelle ein, ob EP aus Missionen, Reisepunkten und Trophäen@zurückgehalten werden, um die Level selbst zu wählen."),
-        ("Level", "Zurückgehaltene EP: %d@EP bis zum nächsten Level: %d")),
+        ("Level", "Zurückgehaltene EP: %d@EP bis zum nächsten Level: %d"),
+        ("Musik", ""), ("Kampfmusik behalten", "Stelle ein, ob die Kampfmusik während einer Vision@weiterlaufen soll.")),
     it=(("Difficoltà", ""), ("Modalità facile", "Rende più facili le battaglie. Il gruppo infligge@più danni e ne subisce meno."),
         ("Modalità esperto", "Mette da parte i PE di missioni, PdR e imprese@per scegliere da te i livelli."),
-        ("Livelli", "PE messi da parte: %d@PE al prossimo livello: %d")),
+        ("Livelli", "PE messi da parte: %d@PE al prossimo livello: %d"),
+        ("Musica", ""), ("Musica continua", "Mantiene la musica di battaglia durante le Visioni.")),
     sp=(("Dificultad", ""), ("Modo fácil", "Facilita los combates. El grupo causa más daño@y recibe menos."),
         ("Modo experto", "Reserva la experiencia de misiones, marcadores y logros@para que elijas tú los niveles."),
-        ("Niveles", "Experiencia reservada: %d@Experiencia para el siguiente nivel: %d")))
+        ("Niveles", "Experiencia reservada: %d@Experiencia para el siguiente nivel: %d"),
+        ("Música", ""), ("Música continua", "Mantiene la música de combate durante las visiones.")))
 # new rows of MNU_shop from 40 on, for the program (src/texts.c)
 ROWS = (
     # 40 to 42: before something is sold (sell_warning.c)

@@ -1,8 +1,9 @@
-/* Xenoblade Chronicles 3D (EUR) - Casual Mode and Expert Mode, as in the Definitive Edition.
+/* Xenoblade Chronicles 3D (EUR) - Casual Mode and Expert Mode, as in the Definitive Edition, and the Options menu.
 
-   Both are ordinary settings: two more rows in the game's Options menu, kept in two unused bytes of the 64 the game saves
-   for its settings. This file holds that menu's logic (the game had one copy of the same few lines for every row; the
-   space of those copies is where the new code lives) and Expert Mode. Casual Mode is one multiplication, in difficulty.s.
+   Both are ordinary settings, and so is Keep Battle Music (see battle_music.s): three more rows in the game's Options menu,
+   kept in three unused bytes of the 64 the game saves for its settings. This file holds that menu's logic (the game had one
+   copy of the same few lines for every row; the space of those copies is where the new code lives) and Expert Mode. Casual
+   Mode is one multiplication, in difficulty.s.
 
    Expert Mode: EXP from quests, landmarks and achievements is held back for each character. With it, levels can be raised
    and lowered in rows below the setting. The amounts are saved in space the game leaves empty in each character's data. */
@@ -38,6 +39,7 @@ void game_new_party(void);
 #define CHOSEN       ((u8 *)0x610f50)     /* the menu's copy, until the changes are applied */
 #define CASUAL       0x26
 #define EXPERT       0x27
+#define KEEP_MUSIC   0x28
 #define CATEGORIES   ((const u16 *)0x4cda38)
 #define NAMES        ((const u16 *)0x4cda5c)
 #define CHOICES      ((const u16 *)0x4cda80)
@@ -52,8 +54,9 @@ void game_new_party(void);
 #define LOOK         ((u16 *)0x6b7a00)    /* see look.c */
 #define HIGHEST      ((u8 *)0x6b7b50)     /* before a level was lowered: no second coin up to there */
 #define OLD_ROWS     18
-#define ROWS         20
+#define ROWS         21
 #define TEXTS        124                  /* new lines in MNU_main: Difficulty, Casual Mode, Expert Mode, Levels */
+#define MUSIC        128                  /* and: Music, Keep Battle Music */
 #define PEOPLE       8
 #define SHOWN        7
 
@@ -62,7 +65,7 @@ void game_new_party(void);
 #define LAYOUT(m)    (*(u8 **)((m)+28))
 #define ROW(m)       ((m)[44]+(m)[45]+(m)[46])
 
-const u8 setting_at[ROWS] = {28, 33, 35, 34, 36, 37, 0, 1, 2, 3, 4, 5, 6, 7, 17, 48, 50, 49, CASUAL, EXPERT};
+const u8 setting_at[ROWS] = {28, 33, 35, 34, 36, 37, 0, 1, 2, 3, 4, 5, 6, 7, 17, 48, 50, 49, KEEP_MUSIC, CASUAL, EXPERT};
 
 static const char NAME[] = "name", HELP[] = "help", MAIN[] = "MNU_main";
 
@@ -105,9 +108,9 @@ static void show(void *layout, const char *name, int on) { u8 *p = pane(layout, 
 
 static const char *text(const char *column, int row) { return table_text(MAIN, column, row); }
 
-static int category(int row) { return row < OLD_ROWS ? CATEGORIES[row] : row == OLD_ROWS ? TEXTS : row == ROWS ? TEXTS+3 : 0; }
+static int category(int row) { return row < OLD_ROWS ? CATEGORIES[row] : row == OLD_ROWS ? MUSIC : row == OLD_ROWS+1 ? TEXTS : row == ROWS ? TEXTS+3 : 0; }
 
-static int name_row(int row) { return row < OLD_ROWS ? NAMES[row] : row < ROWS ? TEXTS+1+row-OLD_ROWS : TEXTS+3; }
+static int name_row(int row) { return row < OLD_ROWS ? NAMES[row] : row == OLD_ROWS ? MUSIC+1 : row < ROWS ? TEXTS+row-OLD_ROWS : TEXTS+3; }
 
 static const char *row_name(int row) {
     return row < ROWS ? text(NAME, name_row(row)) : (const char *)table_field(PEOPLE_TABLE, NAME, who(row));
@@ -146,7 +149,7 @@ static void present_levels(u8 *m) { int id; for (id = 1; id <= PEOPLE; id++) LEV
 
 void menu_open_bar(u8 *bar) { u8 *m = bar-56; present_levels(m); bar_size(bar, SHOWN, rows(m)); }
 
-void menu_defaults(u8 *m) {                         /* "Restore default settings": both modes off, so the level rows go */
+void menu_defaults(u8 *m) {                         /* "Restore default settings": all three off, so the level rows go */
     int last = rows(m)-SHOWN;
     present_levels(m);
     if (m[45] > last) m[45] = last;

@@ -71,7 +71,8 @@ HOOKS = {".hook1": (0x406088, 0x0A, 0x0A000020),   # section: (address, new bran
          ".hook67": (0x1EB51C, 0xEB, 0xEB0383FE),  # bl 0x2cc51c
          ".hook68": (0x439C54, 0xEB, 0xEBFF27C0),  # bl 0x403b5c
          ".hook69": (0x262030, 0xEB, 0xEB068D68),  # bl 0x4055d8
-         ".hook70": (0x43C89C, 0xEA, 0xEAFFFD27)}  # b 0x43bd40
+         ".hook70": (0x43C89C, 0xEA, 0xEAFFFD27),  # b 0x43bd40
+         ".hook71": (0x348F70, 0xEB, 0xE59B0000)}  # ldr r0, [r11]
 # the rest of the functions that difficulty.c replaces: their first instruction is a hook, the space behind it is free
 FREED = [(0x421B44, 0x4222A0), (0x422738, 0x422858), (0x422E58, 0x422F74), (0x422F78, 0x42303C), (0x423040, 0x423188), (0x42318C, 0x423270), (0x264C08, 0x264F78),
          # the Collection's rows for tokens, which are gone (see VALUES): the draw, buttons and texts of these rows, the amiibo reader
@@ -238,7 +239,7 @@ for s in PLACES:
         if int(a, 16) in numbers: continue
         d = int(d, 16); assert d in known or mine(d), f"{op} at {a} goes to {d:#x}"; calls += d in known
     for a in re.findall(r"^\s*([0-9a-f]+):\s+<unknown>", listing, re.M):      # only texts may not decode
-        assert all(c == 0 or 32 <= c < 127 for c in new[int(a, 16)-BASE:int(a, 16)-BASE+4]) or names["setting_at"] <= int(a, 16) < names["setting_at"]+20 or int(a, 16) in numbers, a
+        assert all(c == 0 or 32 <= c < 127 for c in new[int(a, 16)-BASE:int(a, 16)-BASE+4]) or names["setting_at"] <= int(a, 16) < names["setting_at"]+24 or int(a, 16) in numbers, a
 print("calls into the game checked:", calls); assert calls > 30
 assert not any(new[TEXT_END-BASE:CAVE-BASE]), "space for Luma3DS is not free"
 assert len(new) == len(orig) and all(o != 0x454F46 for o, _ in patches)
